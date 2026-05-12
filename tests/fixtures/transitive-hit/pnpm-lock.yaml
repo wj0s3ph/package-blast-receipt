@@ -1,0 +1,22 @@
+lockfileVersion: '9.0'
+
+importers:
+  .:
+    dependencies:
+      safe-lib:
+        specifier: 1.0.0
+        version: 1.0.0
+
+packages:
+  safe-lib@1.0.0:
+    resolution:
+      integrity: sha512-safe
+  '@packageblast/mock-transitive@4.5.6':
+    resolution:
+      integrity: sha512-hit
+
+snapshots:
+  safe-lib@1.0.0:
+    dependencies:
+      '@packageblast/mock-transitive': 4.5.6
+  '@packageblast/mock-transitive@4.5.6': {}

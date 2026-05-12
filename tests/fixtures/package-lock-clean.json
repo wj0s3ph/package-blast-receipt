@@ -1,0 +1,28 @@
+{
+  "name": "packageblast-clean-fixture",
+  "version": "1.0.0",
+  "lockfileVersion": 3,
+  "requires": true,
+  "packages": {
+    "": {
+      "name": "packageblast-clean-fixture",
+      "version": "1.0.0",
+      "dependencies": {
+        "@packageblast/mock-direct": "1.2.2",
+        "safe-lib": "1.0.0"
+      }
+    },
+    "node_modules/@packageblast/mock-direct": {
+      "version": "1.2.2"
+    },
+    "node_modules/safe-lib": {
+      "version": "1.0.0",
+      "dependencies": {
+        "@packageblast/mock-transitive": "4.5.7"
+      }
+    },
+    "node_modules/@packageblast/mock-transitive": {
+      "version": "4.5.7"
+    }
+  }
+}

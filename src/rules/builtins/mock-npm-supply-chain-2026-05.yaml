@@ -1,0 +1,26 @@
+id: mock-npm-supply-chain-2026-05
+title: Mock npm supply-chain compromise
+ecosystem: npm
+publishedWindow:
+  start: "2026-05-12T09:00:00Z"
+  end: "2026-05-12T11:00:00Z"
+detectedAt: "2026-05-12T12:00:00Z"
+affectedPackages:
+  - name: "@packageblast/mock-direct"
+    versions:
+      - "1.2.3"
+  - name: "@packageblast/mock-transitive"
+    versions:
+      - "4.5.6"
+riskCategories:
+  - github
+  - npm
+  - cloud
+  - ssh
+  - vault
+recommendedActions:
+  - Confirm whether dependency installation happened during the affected publish window.
+  - Rotate reachable high-priority CI/CD, npm, GitHub, cloud, SSH, and Vault credentials.
+  - Reinstall dependencies after removing affected versions.
+  - Rebuild deployment artifacts from a clean environment.
+references: []

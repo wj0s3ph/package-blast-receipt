@@ -1,0 +1,41 @@
+{
+  "name": "package-blast-receipt",
+  "version": "0.1.0",
+  "description": "Local-first npm supply-chain incident receipt CLI.",
+  "type": "module",
+  "bin": {
+    "package-blast-receipt": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup && node scripts/copy-assets.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "demo:clean": "tsx src/cli/index.ts scan --project tests/fixtures/clean",
+    "demo:direct-hit": "tsx src/cli/index.ts scan --lockfile tests/fixtures/direct-hit/package-lock.json --format markdown",
+    "demo:transitive-hit": "tsx src/cli/index.ts scan --lockfile tests/fixtures/transitive-hit/pnpm-lock.yaml --installed-between 2026-05-12T09:30:00Z..2026-05-12T10:30:00Z --env-names tests/fixtures/env-names.txt --format markdown",
+    "demo:tanstack-three": "tsx src/cli/index.ts scan --lockfile tests/fixtures/tanstack-three/package-lock.json --event tanstack-2026-05 --installed-between 2026-05-11T19:21:00Z..2026-05-11T19:25:00Z --env-names tests/fixtures/env-names.txt --format markdown"
+  },
+  "dependencies": {
+    "commander": "^12.1.0",
+    "picocolors": "^1.1.1",
+    "semver": "^7.6.3",
+    "yaml": "^2.5.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/semver": "^7.5.8",
+    "tsup": "^8.3.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

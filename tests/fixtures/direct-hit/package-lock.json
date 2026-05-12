@@ -1,0 +1,31 @@
+{
+  "name": "packageblast-direct-hit-fixture",
+  "version": "1.0.0",
+  "lockfileVersion": 3,
+  "requires": true,
+  "packages": {
+    "": {
+      "name": "packageblast-direct-hit-fixture",
+      "version": "1.0.0",
+      "dependencies": {
+        "@packageblast/mock-direct": "1.2.3",
+        "safe-lib": "1.0.0"
+      }
+    },
+    "node_modules/@packageblast/mock-direct": {
+      "version": "1.2.3",
+      "resolved": "https://registry.npmjs.org/@packageblast/mock-direct/-/mock-direct-1.2.3.tgz"
+    },
+    "node_modules/safe-lib": {
+      "version": "1.0.0",
+      "resolved": "https://registry.npmjs.org/safe-lib/-/safe-lib-1.0.0.tgz",
+      "dependencies": {
+        "@packageblast/mock-transitive": "4.5.6"
+      }
+    },
+    "node_modules/@packageblast/mock-transitive": {
+      "version": "4.5.6",
+      "resolved": "https://registry.npmjs.org/@packageblast/mock-transitive/-/mock-transitive-4.5.6.tgz"
+    }
+  }
+}
