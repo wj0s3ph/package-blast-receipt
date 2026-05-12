@@ -33,6 +33,72 @@ This repository currently contains the MVP CLI foundation:
 The TanStack rule uses the official GitHub Security Advisory package/version
 table and TanStack's postmortem publish window.
 
+## Built-in Event Rules
+
+PackageBlast Receipt ships with local YAML rules in
+[`src/rules/builtins`](src/rules/builtins). Scans do not fetch rules from the
+network.
+
+| Rule ID | Type | Coverage | Source |
+|---|---|---|---|
+| `tanstack-2026-05` | Real incident | 42 `@tanstack/*` packages, 84 exact malicious versions | [TanStack postmortem](https://tanstack.com/blog/npm-supply-chain-compromise-postmortem), [GitHub Security Advisory GHSA-g7cv-rxg3-hmpx](https://github.com/TanStack/router/security/advisories/GHSA-g7cv-rxg3-hmpx) |
+| `mock-npm-supply-chain-2026-05` | Demo fixture | 2 synthetic packages for tests and demos | Local-only test rule |
+
+### `tanstack-2026-05`
+
+TanStack's official postmortem states that the malicious publish window was
+approximately 2026-05-11 19:20-19:26 UTC. The GitHub Security Advisory lists
+the affected package names, exact vulnerable versions, and patched versions.
+
+Rule metadata:
+
+| Field | Value |
+|---|---|
+| Event ID | `tanstack-2026-05` |
+| Ecosystem | `npm` |
+| Publish window | `2026-05-11T19:20:00Z..2026-05-11T19:26:59Z` |
+| Affected packages | 42 |
+| Affected versions | 84 exact versions |
+| Primary risks | Cloud, GitHub, npm, SSH, Vault, server/cluster credentials |
+
+Example affected packages used by the local demo fixture:
+
+| Package | Affected versions | Patched version |
+|---|---|---|
+| `@tanstack/react-router` | `1.169.5`, `1.169.8` | `1.169.9` |
+| `@tanstack/router-core` | `1.169.5`, `1.169.8` | `1.169.9` |
+| `@tanstack/history` | `1.161.9`, `1.161.12` | `1.161.13` |
+
+The full package/version list lives in
+[`src/rules/builtins/tanstack-2026-05.yaml`](src/rules/builtins/tanstack-2026-05.yaml).
+
+Run the real-rule demo:
+
+```bash
+npm run demo:tanstack-three
+```
+
+Or scan your own lockfile:
+
+```bash
+npx package-blast-receipt scan \
+  --lockfile package-lock.json \
+  --event tanstack-2026-05 \
+  --installed-between "2026-05-11T19:20:00Z..2026-05-11T19:30:00Z" \
+  --format markdown
+```
+
+### `mock-npm-supply-chain-2026-05`
+
+This rule is intentionally synthetic. It exists so contributors can test parser,
+scanner, reporter, and CI behavior without downloading or installing real
+compromised package versions.
+
+| Package | Affected versions |
+|---|---|
+| `@packageblast/mock-direct` | `1.2.3` |
+| `@packageblast/mock-transitive` | `4.5.6` |
+
 ## Usage
 
 ```bash
@@ -50,8 +116,8 @@ Generate a Markdown receipt:
 ```bash
 npx package-blast-receipt scan \
   --lockfile pnpm-lock.yaml \
-  --event mock-npm-supply-chain-2026-05 \
-  --installed-between "2026-05-12T09:00:00Z..2026-05-12T11:00:00Z" \
+  --event tanstack-2026-05 \
+  --installed-between "2026-05-11T19:20:00Z..2026-05-11T19:30:00Z" \
   --env-names env-names.txt \
   --format markdown \
   --output packageblast-receipt.md
